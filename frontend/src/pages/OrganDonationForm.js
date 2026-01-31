@@ -1,9 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Heart, Check, Upload } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Heart, Check, Upload, X, Eye, ZoomIn } from 'lucide-react';
+import SignatureCanvas from 'react-signature-canvas';
 import FloatingWatermark from '../components/FloatingWatermark';
 import AnimatedParticles from '../components/AnimatedParticles';
+import DualWatermark from '../components/DualWatermark';
 
 const OrganDonationForm = () => {
   const navigate = useNavigate();
