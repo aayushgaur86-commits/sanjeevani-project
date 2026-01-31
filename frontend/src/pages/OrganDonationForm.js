@@ -10,14 +10,26 @@ import DualWatermark from '../components/DualWatermark';
 const OrganDonationForm = () => {
   const navigate = useNavigate();
   const [step, setStep] = useState(1);
+  const [documents, setDocuments] = useState({
+    aadhaar: null,
+    bloodReport: null,
+    policeReport: null,
+    doctorReport: null,
+    organReport: null,
+  });
+  const [previewDoc, setPreviewDoc] = useState(null);
+  const signatureRef = useRef(null);
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
     email: '',
     dob: '',
+    gender: '',
+    address: '',
+    emergencyContact: '',
     organType: '',
-    document: null,
     consent: false,
+    signature: null,
   });
 
   const organTypes = ['Kidney', 'Liver', 'Heart', 'Lungs', 'Pancreas', 'Cornea', 'All Organs'];
