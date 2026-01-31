@@ -136,7 +136,7 @@ const SuccessPage = () => {
                   <p className="text-2xl font-bold text-blue-600">{donorId}</p>
                 </div>
                 <div className="bg-white p-4 rounded-xl shadow-lg">
-                  <QRCode value={`SANJEEVANI-${donorId}`} size={100} />
+                  <QRCodeSVG value={`SANJEEVANI-${donorId}`} size={100} />
                 </div>
               </div>
 
