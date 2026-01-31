@@ -14,6 +14,7 @@ const Navbar = () => {
     { path: '/hospital', label: 'Hospital', icon: Building2 },
     { path: '/medicine-store', label: 'Medicine', icon: ShoppingBag },
     { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { path: '/status', label: 'Track Status', icon: Activity },
   ];
 
   return (
