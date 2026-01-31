@@ -96,6 +96,7 @@ const OrganDonationForm = () => {
     <div className="relative min-h-screen pt-24 pb-12 px-4">
       <AnimatedParticles />
       <FloatingWatermark />
+      <DualWatermark />
 
       <div className="max-w-3xl mx-auto">
         {/* Header */}
@@ -114,7 +115,7 @@ const OrganDonationForm = () => {
         {/* Progress Bar */}
         <div className="mb-8">
           <div className="flex justify-between items-center mb-2">
-            {[1, 2, 3].map((s) => (
+            {[1, 2, 3, 4].map((s) => (
               <div key={s} className="flex items-center flex-1">
                 <div
                   className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold transition-all ${
@@ -126,7 +127,7 @@ const OrganDonationForm = () => {
                 >
                   {s < step ? <Check size={20} /> : s}
                 </div>
-                {s < 3 && (
+                {s < 4 && (
                   <div
                     className={`flex-1 h-2 mx-2 rounded-full transition-all ${
                       s < step ? 'bg-gradient-to-r from-green-500 to-green-600' : 'bg-gray-200'
@@ -137,9 +138,10 @@ const OrganDonationForm = () => {
             ))}
           </div>
           <div className="flex justify-between text-xs text-gray-600 mt-2">
-            <span>Personal Info</span>
+            <span>Personal</span>
             <span>Documents</span>
-            <span>Consent</span>
+            <span>Signature</span>
+            <span>Review</span>
           </div>
         </div>
 
