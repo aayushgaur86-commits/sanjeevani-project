@@ -79,8 +79,9 @@ const OrganDonationForm = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    saveSignature();
     const donorId = 'SDO' + Math.random().toString(36).substr(2, 9).toUpperCase();
-    navigate('/success', { state: { donorId, type: 'organ', formData } });
+    navigate('/success', { state: { donorId, type: 'organ', formData, documents } });
   };
 
   const nextStep = () => {
