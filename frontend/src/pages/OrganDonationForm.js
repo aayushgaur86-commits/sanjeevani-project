@@ -42,8 +42,39 @@ const OrganDonationForm = () => {
     });
   };
 
-  const handleFileChange = (e) => {
-    setFormData({ ...formData, document: e.target.files[0] });
+  const handleFileChange = (docType, file) => {
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setDocuments(prev => ({
+          ...prev,
+          [docType]: {
+            file,
+            preview: reader.result,
+            name: file.name,
+            size: (file.size / 1024).toFixed(2) + ' KB',
+          },
+        }));
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const removeDocument = (docType) => {
+    setDocuments(prev => ({ ...prev, [docType]: null }));
+  };
+
+  const clearSignature = () => {
+    if (signatureRef.current) {
+      signatureRef.current.clear();
+    }
+  };
+
+  const saveSignature = () => {
+    if (signatureRef.current && !signatureRef.current.isEmpty()) {
+      const signatureData = signatureRef.current.toDataURL();
+      setFormData({ ...formData, signature: signatureData });
+    }
   };
 
   const handleSubmit = (e) => {
