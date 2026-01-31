@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Heart, Droplet, AlertCircle, Building2, ShoppingBag, LayoutDashboard } from 'lucide-react';
+import { Heart, Droplet, AlertCircle, Building2, ShoppingBag, LayoutDashboard, Activity } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const Navbar = () => {
